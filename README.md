@@ -1,3 +1,4 @@
+# CREADO POR VALENTIN GUERRA 7MºA AVIONICA 2026
 # Atlas de países
 
 Aplicación web CRUD en tres capas para administrar la tabla `paises` de MySQL:
