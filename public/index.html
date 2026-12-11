@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3ed" />
+    <title>Atlas | Registro de países</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Navegación principal">
+        <a class="brand-mark" href="/" aria-label="Atlas, inicio">A<span>.</span></a>
+        <div class="rail-rule"></div>
+        <a class="rail-link is-active" href="/" aria-label="Países" title="Países">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.5 12h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg>
+        </a>
+        <span class="rail-caption">ATLAS / 7A</span>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="breadcrumb"><span>REGISTROS</span><span class="crumb-slash">/</span><strong>PAÍSES</strong></div>
+          <div class="connection"><span class="connection-dot"></span><span>BASE DE DATOS</span><span class="connection-name">Paises_7A</span></div>
+        </header>
+
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>CATÁLOGO GEOGRÁFICO</p>
+            <h1 id="page-title">Países<span class="title-period">.</span></h1>
+            <p class="intro-description">Explora y administra los registros del atlas.</p>
+          </div>
+          <div class="intro-stamp" aria-hidden="true"><span>7A</span><span>EDICIÓN<br />2026</span></div>
+        </section>
+
+        <section class="data-section" aria-labelledby="list-title">
+          <div class="section-heading">
+            <div class="section-title-wrap">
+              <span class="section-index">01</span>
+              <h2 id="list-title">Listado de países</h2>
+              <span class="count-badge" id="country-count">—</span>
+            </div>
+            <button class="primary-button" id="add-country" type="button">
+              <span class="plus-icon" aria-hidden="true">+</span><span>Nuevo país</span>
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box" for="search-input">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+              <input id="search-input" type="search" placeholder="Buscar país, capital o continente" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <span class="toolbar-note"><span class="live-dot"></span>DATOS EN VIVO</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">PAÍS</th>
+                  <th scope="col">CAPITAL</th>
+                  <th scope="col">CONTINENTE</th>
+                  <th scope="col" class="numeric-heading">POBLACIÓN</th>
+                  <th scope="col"><span class="sr-only">Acciones</span></th>
+                </tr>
+              </thead>
+              <tbody id="country-rows">
+                <tr><td class="table-message" colspan="5">Cargando registros...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <footer class="table-footer"><span id="table-status">CONECTANDO CON EL SERVIDOR</span><span>ORDENADO POR NOMBRE <span class="sort-arrow">↑</span></span></footer>
+        </section>
+
+        <footer class="page-footer"><span>ATLAS DE PAÍSES</span><span>GESTIÓN DE DATOS <span class="footer-dot">·</span> 7A</span></footer>
+      </main>
+    </div>
+
+    <dialog class="country-dialog" id="country-dialog" aria-labelledby="dialog-title">
+      <form id="country-form" novalidate>
+        <div class="dialog-header">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span>REGISTRO / <span id="form-mode">NUEVO</span></p><h2 id="dialog-title">Añadir país</h2></div>
+          <button class="icon-button close-button" id="close-dialog" type="button" aria-label="Cerrar formulario" title="Cerrar">×</button>
+        </div>
+        <input id="country-id" name="id" type="hidden" />
+        <label class="field"><span>Nombre del país <b>*</b></span><input id="nombre" name="nombre" maxlength="100" required /></label>
+        <div class="field-row">
+          <label class="field"><span>Capital <b>*</b></span><input id="capital" name="capital" maxlength="100" required /></label>
+          <label class="field"><span>Continente <b>*</b></span>
+            <select id="continente" name="continente" required>
+              <option value="" disabled selected>Seleccionar</option>
+              <option>África</option><option>América del Norte</option><option>América del Sur</option>
+              <option>Asia</option><option>Europa</option><option>Oceanía</option><option>Antártida</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Población <b>*</b></span><input id="poblacion" name="poblacion" type="number" min="0" step="1" inputmode="numeric" required /></label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-dialog" type="button">Cancelar</button>
+          <button class="primary-button" id="save-country" type="submit"><span class="save-label">Guardar país</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
